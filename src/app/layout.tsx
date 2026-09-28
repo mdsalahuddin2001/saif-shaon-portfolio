@@ -1,37 +1,27 @@
 import type { Metadata } from "next";
-import { Hind_Siliguri, Sora } from "next/font/google";
+import { Inter, La_Belle_Aurore } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
-import { site } from "@/content/site";
 
-const sora = Sora({
-  variable: "--font-sora",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
-const hindSiliguri = Hind_Siliguri({
-  variable: "--font-bengali",
-  subsets: ["bengali"],
-  weight: ["400", "500"],
+const belle = La_Belle_Aurore({
+  variable: "--font-belle",
+  subsets: ["latin"],
+  weight: "400",
 });
 
 export const metadata: Metadata = {
-  title: `${site.name} — ${site.title}`,
-  description: site.intro.summary,
+  title: "Cliplab Studio",
+  description: "We create high-energy, engaging edits that keep viewers hooked and help you grow your audience.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${sora.variable} ${hindSiliguri.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
-          {children}
-        </ThemeProvider>
-      </body>
+    <html lang="en" className={`${inter.variable} ${belle.variable}`}>
+      <body className="min-h-svh">{children}</body>
     </html>
   );
 }
