@@ -56,7 +56,7 @@ export function Hero() {
         initial={{ opacity: 0, scale: 1.06 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.4, ease }}
-        className="pointer-events-none absolute inset-x-0 top-[28%] z-10 flex h-[44%] justify-center md:top-auto md:bottom-0 md:left-[30%] md:h-[72%] lg:left-[6%] lg:h-[88%]"
+        className="pointer-events-none absolute inset-x-0 top-[28%] z-10 flex h-[44%] justify-center md:top-auto md:bottom-0 md:left-[30%] md:h-[72%] lg:left-[16%] lg:h-[88%]"
       >
         <Portrait src={hero.photo} priority sizes="(min-width: 768px) 60vw, 100vw" className="object-contain object-bottom" />
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-bg to-transparent" />
