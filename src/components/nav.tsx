@@ -1,6 +1,7 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { bookCall, nav } from "@/content/home";
@@ -8,7 +9,7 @@ import { cn } from "@/lib/utils";
 import { Button, Logo } from "./primitives";
 import { ThemeToggle } from "./theme-toggle";
 
-/** Floating bar: 800px wide over the hero, widens to the full container once the page scrolls. */
+/** Floating bar: 900px wide over the hero, widens to the full container once the page scrolls. */
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -24,20 +25,20 @@ export function Nav() {
       <div
         className={cn(
           "mx-auto rounded-lg border border-line bg-bg/80 backdrop-blur-md transition-[max-width] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
-          scrolled || open ? "max-w-[1360px]" : "max-w-[800px]",
+          scrolled || open ? "max-w-[1360px]" : "max-w-[900px]",
         )}
       >
         <nav aria-label="Main" className="flex items-center justify-between gap-4 p-3">
-          <a href="#top" aria-label={`${nav.brand} — home`} className="px-1">
+          <Link href="/#top" aria-label={`${nav.brand} — home`} className="px-1">
             <Logo name={nav.brand} />
-          </a>
+          </Link>
           <div className="flex items-center gap-1">
             <ul className="hidden items-center lg:flex">
               {nav.links.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className="block rounded-full px-4 py-3 text-base font-medium transition-colors hover:text-accent">
+                  <Link href={l.href} className="block rounded-full px-4 py-3 text-base font-medium transition-colors hover:text-accent">
                     {l.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -65,9 +66,9 @@ export function Nav() {
             <ul className="flex flex-col gap-1 border-t border-line p-3">
               {nav.links.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} onClick={() => setOpen(false)} className="block rounded-lg px-3 py-3 text-lg hover:bg-surface-2">
+                  <Link href={l.href} onClick={() => setOpen(false)} className="block rounded-lg px-3 py-3 text-lg hover:bg-surface-2">
                     {l.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
               <li className="pt-2">

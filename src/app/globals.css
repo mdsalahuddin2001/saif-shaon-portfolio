@@ -11,6 +11,8 @@
 
   --font-sans: var(--font-geist), "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
+  /* Condensed poster face for the hero name (from volta-sunday.framer.media). */
+  --font-poster: var(--font-anton), "Anton", Impact, sans-serif;
 
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -26,6 +28,7 @@
   --color-invert-fg: var(--invert-fg);
 
   --animate-marquee: marquee var(--duration, 40s) linear infinite;
+  --animate-eq: eq var(--duration, 0.9s) ease-in-out var(--delay, 0s) infinite alternate;
 }
 
 :root {
@@ -60,6 +63,16 @@
   --glow: rgb(204 18 0 / 16%);
   --glow-2: rgb(62 108 255 / 16%);
   color-scheme: dark;
+}
+
+/* Equalizer bar used by the Sound Design feature card. */
+@keyframes eq {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
+  }
 }
 
 @keyframes marquee {
@@ -124,7 +137,8 @@
   html {
     scroll-behavior: auto;
   }
-  .animate-marquee {
+  .animate-marquee,
+  .animate-eq {
     animation: none;
   }
 }

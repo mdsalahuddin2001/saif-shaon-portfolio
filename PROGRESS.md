@@ -1,6 +1,6 @@
 # Saif Shaon Portfolio — Progress
 
-_Last updated: 2026-10-23 (v7.1)_
+_Last updated: 2026-10-23 (v7.6)_
 
 ## Stack
 Next.js 16.3.6 (App Router, Turbopack) · React 19.2 · TypeScript · Tailwind v4 · next-themes · motion 14 · lucide-react · pnpm 11.9
@@ -9,13 +9,36 @@ Next.js 16.3.6 (App Router, Turbopack) · React 19.2 · TypeScript · Tailwind v
 - **What:** layout, spacing, type and colour rebuilt to match https://cinevo-x.webflow.io/, measured from its CSS and computed styles at 1440 and 390px. The template's copy is used as **placeholders** (client's choice). Its images and Cinevo branding are **not** used.
 - **Client changes vs template:** light + dark mode (`next-themes`, follows the system setting, toggle in the nav); clean hero and footer with no video or background image; "Meet our team" → **video testimonials** (same fanned cards, YouTube in a dialog); new **"Community Feature and Podcast"** section (featured + 2 podcast videos, 3 media-coverage cards).
 - **Tokens (`globals.css`):** dark bg `#080705`, surface `#100f0d` / `#1f1d1d`, text `#ebefea`, muted `#aba9a9`; light bg `#f7f6f3`, surface `#fff` / `#efede9`, text `#14110f`, muted `#5f5a55` (the light palette is derived, since the template is dark-only). Accent `#cc1200`. Fonts: Manrope 500 (headings, −0.06em), Geist (body 18/1.4). Breakpoints: `md` 768, `lg` 992 (Webflow).
-- **Sections:** floating nav (800px wide, widens on scroll; mobile menu) → hero + client marquee → Services (3) → Work carousel (6, scroll-snap) → How it works (sticky tilted stack + 48h card) → Video testimonials → Pricing (3) → Success stories slider → Community Feature and Podcast → FAQ (2-col) → Insights (3) → CTA card (email → mailto) + footer.
+- **Sections:** floating nav (800px wide, widens on scroll; mobile menu) → **hero (v7.2, Volta layout)** → client marquee → Services (3) → Work carousel (6, scroll-snap) → **About (v7.5)** → Video testimonials → Pricing (3) → **Features (v7.3, Clipse-style bento)** → Community Feature and Podcast → FAQ (2-col) → Insights (3) → **Contact (v7.4)** → **footer (v7.4, Cliplab structure)**. Separate **`/contact` page**.
+
+## Hero (v7.2) — layout from https://volta-sunday.framer.media/
+- "SAIF" (top right) and "SHAON" (bottom left) in Anton, 200px at 1440; an about blurb top-left (Saif's real summary); a red rule + "Video Editor — 10 years"; a "Latest work" card (`bg-invert`) that plays his 10 Minutes School video in the modal.
+- Photo: `hero.photo` → `/public/media/saif-hero.png` (client-supplied transparent cut-out, 532×469 — slightly soft at hero size; swap in a larger one when available). Phones: it sits behind the name (top 28%, 44% tall). Tablet: shifted right and smaller so it doesn't sit under the about text. Desktop: centred, 88% tall.
+- Motion: letters rise out of a mask with a stagger; the portrait fades/scales in and sinks on scroll; the name lifts on scroll; the card springs in.
+- Our floating nav and red accent are kept (Volta's own nav and orange were not used).
+
+## Features (v7.3) — replaces Success Stories; inspired by clipse.framer.website
+- 6 cards in a 12-col bento (4·5·3 / 3·4·5) on desktop, 2 columns on tablet, 1 on phones. Copy comes only from Saif's real data: Story-First Editing, Every Platform Covered, Sound Design, Pro Toolkit (Pr/Ae/Ps), Motion Graphics & VFX, Brand Consulting.
+- Coded illustrations that start when scrolled into view: the ring fills and the checklist ticks off, two rows of platform chips scroll in opposite directions, equalizer bars pulse, tool bars fill, the player playhead runs while the chips cycle, the "after" lines draw in.
+- The text-testimonial slider and its 4 placeholder quotes were removed (the video testimonials stay).
+
+## About (v7.5) — replaces "How it works"; layout from the client's reference screenshot
+- Portrait card (shared `Portrait` component, `portrait` in `home.ts` → silhouette **placeholder** until a photo is set; the hero uses the same setting) beside "About Me", the name in red, two verbatim paragraphs from `site.bio`, round socials, and a "Get In Touch" button → `/contact`.
+- "Creators Worked With": a scrolling strip of greyscale initials tiles for Saif's 6 real clients. They turn red on hover and the strip pauses. No client photos, so no stranger faces are used. Names are exposed to screen readers via a hidden list.
+- "Numbers That Speak Volumes": 2,000+ projects · 10+ years editing · 50+ clients · 5+ years in the creative industry (all from site.ts/bio), counting up on scroll.
+- The old process section, its tilted-stack animation and the `how` content were deleted.
+
+## Contact + footer (v7.4)
+- **Footer** (structure + style from cliplabstudio.framer.ai): faint gradient band. Left: real CTA heading ("Let's create something cool together"), Saif's title, Book a call, round social icons. Right: Navigation + Contact columns (Contact replaces Legal, since there are no legal pages). Divider with © + location, then a giant "saifshaon" wordmark (SVG text stretched to the container width) fading out and cut off by the page edge.
+- **Homepage contact section** (`#contact`): two-part card. Left: pitch, channel cards (email / WhatsApp / location), socials. Right: `ContactForm`.
+- **`/contact` page** (`src/app/contact/page.tsx`): spotlight header, channel cards + CTA card beside the form, then the FAQ and footer. Has its own metadata.
+- **`ContactForm`** (`src/components/contact-form.tsx`): name, email, project type (Saif's 10 real types), budget (optional), message. Floating labels, native validation (`:user-invalid` highlight), a "Sending…" spinner, then an animated success alert, and the form resets. **No delivery** (client asked for an alert only, 2026-10-23); wire up a server action or form service later.
+- Nav gained "Contact" → `/contact`; nav/footer section links are now `/#section` with `next/link`, so they work from `/contact`. The nav's starting width went from 800px to 900px to fit the extra link.
 
 ## Motion (v7.1, `motion` package)
 - Global `MotionConfig reducedMotion="user"` in `theme-provider.tsx`: transform animations drop out when the OS asks for reduced motion.
 - `Reveal`: spring fade, rise and de-blur when scrolled into view, once.
 - Video testimonials: the fan (rotate/y/x) is tied to scroll and smoothed with a spring. The cards flatten by the time the row is centred in the viewport. Desktop (≥992) only; mobile is a flat 2×2 grid.
-- How it works: each sticky card tilts back (−5°/−3°) and shrinks to 0.94 as the next card covers it. The orbit in the 48h card rotates with scroll.
 - Video modal (`video-trigger.tsx`): portalled to `<body>`. Backdrop fades in; the panel springs in from 0.92 scale and leaves with an exit animation. The thumbnail shows as a poster and the iframe mounts once the panel settles. Closes on Esc or a click outside; locks page scroll; returns focus to the trigger.
 - Quote slider: slides in the direction of travel with a blur crossfade; the monogram animates; the active dot stretches.
 - FAQ: height animates to its natural size; the + rotates into a red ×.
@@ -29,8 +52,8 @@ Next.js 16.3.6 (App Router, Turbopack) · React 19.2 · TypeScript · Tailwind v
 1. **Video testimonials:** 4 client YouTube links + name/role. They currently reuse Saif's own uploads.
 2. **Podcast:** 3 YouTube links + episode title + show name.
 3. **Media coverage:** 3 posts (outlet, headline, date, URL; optional image).
-4. All template copy: hero, services, work titles/tags, process, pricing, text testimonials, FAQ answers 2–4, insights posts, CTA.
-5. Text-testimonial portraits: a monogram panel stands in, since no stranger's portrait is used.
+4. All template copy: services, work titles/tags, process, pricing, FAQ answers 2–4, insights posts, CTA.
+5. **About-card portrait** (`portrait` in `home.ts`); silhouette placeholder until set. The hero already uses Saif's real photo. A larger hero photo (≥1200px tall) would also help.
 6. Logo mark: "SS" monogram until Saif supplies a logo.
 
 ## QA (v7)
@@ -39,11 +62,16 @@ Next.js 16.3.6 (App Router, Turbopack) · React 19.2 · TypeScript · Tailwind v
 - ✅ v7.1: frames captured at several scroll positions confirm the fan goes from fanned to flat and the process cards tilt back; the modal was captured mid-entrance and settled, closes on Esc, restores scroll and focus; the slider and FAQ were captured mid-transition. 0 console errors or warnings.
 - ⚠️ Not checked: tablet (768–991) pixel accuracy, and keyboard focus styles (browser defaults).
 - ⚠️ YouTube tutorials 2 and 4 have pillarbox bars baked into their thumbnails, so placeholders skip them.
-- ⚠️ The CTA email form has no backend; it opens a `mailto:` to Saif.
+- ⚠️ The contact form has no backend; submitting only shows a confirmation.
 
 ## Version log
 | Ver | Date | Change |
 |---|---|---|
+| v7.6 | 2026-10-23 | Hero now uses Saif's real transparent photo (`hero.photo`); `Portrait` takes a `src` override; per-breakpoint placement (behind the name on phones, offset right on tablet). |
+| v7.5 | 2026-10-23 | Replaced "How it works" with an About section (portrait card + real bio, socials, Get In Touch, creators strip, 4 count-up stats from real data). Portrait placeholder moved to the shared `Portrait` component. |
+| v7.4 | 2026-10-23 | Footer rebuilt with the Cliplab structure (CTA + socials, link columns, divider, giant fading "saifshaon" wordmark). New homepage contact section + dedicated `/contact` page with a shared, validated form (confirmation only, no sending). Nav gets Contact; links are now `/#…` via `next/link`. |
+| v7.3 | 2026-10-23 | Replaced the Success Stories slider with a Clipse-inspired 6-card animated feature bento (real content only). Fixed mobile grid overflow (marquee content forcing the column width). |
+| v7.2 | 2026-10-23 | New hero from the Volta layout: SAIF/SHAON in Anton, about blurb, latest-work card, portrait placeholder, scroll parallax. Client marquee split out into `Clients`. All clickables get `cursor: pointer`. |
 | v7.1 | 2026-10-23 | Added `motion`: scroll-linked fan → flat on video testimonials, scroll-linked tilt on the process stack, animated video modal (portal, spring, poster, Esc/focus/scroll lock), directional quote slider, spring reveals, FAQ height animation. |
 | v7 | 2026-10-23 | Replaced the Cliplab clone with a Cinevo-X layout match (Manrope/Geist, #080705/#cc1200). Added light/dark mode, clean hero + footer, video testimonials (replacing team), and the new Community Feature and Podcast section. Deleted Cliplab media/components. |
 | v1 | 2026-09-24 | Scaffold + editorial/cinematic homepage (serif, timecode labels). **Rejected** by client. |

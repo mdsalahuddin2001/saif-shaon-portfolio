@@ -1,13 +1,14 @@
 import { Nav } from "@/components/nav";
+import { About } from "@/components/sections/about";
 import { Community } from "@/components/sections/community";
+import { Contact } from "@/components/sections/contact";
 import { Faq } from "@/components/sections/faq";
+import { Features } from "@/components/sections/features";
 import { Footer } from "@/components/sections/footer";
-import { Hero } from "@/components/sections/hero";
+import { Clients, Hero } from "@/components/sections/hero";
 import { Insights } from "@/components/sections/insights";
 import { Pricing } from "@/components/sections/pricing";
-import { Process } from "@/components/sections/process";
 import { Services } from "@/components/sections/services";
-import { Testimonials } from "@/components/sections/testimonials";
 import { VideoTestimonials } from "@/components/sections/video-testimonials";
 import { Work } from "@/components/sections/work";
 
@@ -18,15 +19,17 @@ export default function Home() {
       <Nav />
       <main className="overflow-x-clip">
         <Hero />
+        <Clients />
         <Services />
         <Work />
-        <Process />
+        <About />
         <VideoTestimonials />
         <Pricing />
-        <Testimonials />
+        <Features />
         <Community />
         <Faq />
         <Insights />
+        <Contact />
       </main>
       <Footer />
     </>

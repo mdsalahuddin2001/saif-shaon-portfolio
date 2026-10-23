@@ -12,25 +12,33 @@ const [w1, w2] = site.work.map((v) => v.id);
 // Tutorials 2 + 4 have pillarbox bars baked into their thumbnails, so placeholders skip them.
 const [t1, , t3] = site.tutorials.map((v) => v.id);
 
+// Saif's photo (client-supplied 2026-10-23), background removed with macOS Vision subject lifting. Used by the hero and About;
+// set to null to fall back to the silhouette. 640px source — swap in a higher-res photo when available.
+export const portrait = "/media/saif-portrait.png" as string | null;
+
 export const bookCall = { label: "Book a call", href: site.contact.whatsappLink };
 
 export const nav = {
   brand: site.name,
   links: [
-    { label: "Services", href: "#services" },
-    { label: "Work", href: "#work" },
-    { label: "Pricing", href: "#pricing" },
-    { label: "Podcast", href: "#community" },
-    { label: "Blog", href: "#insights" },
+    { label: "Services", href: "/#services" },
+    { label: "Work", href: "/#work" },
+    { label: "Pricing", href: "/#pricing" },
+    { label: "Podcast", href: "/#community" },
+    { label: "Blog", href: "/#insights" },
+    { label: "Contact", href: "/contact" },
   ],
 };
 
+// Hero layout from https://volta-sunday.framer.media/ (2026-10-23). Copy and video are Saif's real content.
 export const hero = {
-  pill: "Accepting new clients for Q4", // placeholder
-  title: ["We craft stories", "frame by frame"], // placeholder
-  summary:
-    "Premium video editing for visionaries. We turn raw footage into cinematic narratives that capture attention and drive action.", // placeholder
-  secondary: { label: "Services", href: "#services" },
+  about: "(About)",
+  blurb: site.intro.summary,
+  label: "Video Editor — 10 years",
+  // Client-supplied transparent cut-out (2026-10-23). 532×469 source — swap in a larger one when available.
+  photo: "/media/saif-hero.png",
+  name: ["SAIF", "SHAON"],
+  latest: { label: "Latest work", year: site.work[0].year, title: site.work[0].client ?? "", video: site.work[0].id },
   logosTitle: "You're in good hands:",
   clients: site.clients.map((c) => c.name),
 };
@@ -75,27 +83,21 @@ export const work = {
   ],
 };
 
-export const how = {
-  pill: "HOW IT WORKS",
-  title: "Try our simple 3-step plan to elevate your business", // placeholder
-  steps: [
-    {
-      icon: "idea",
-      title: "Discovery & Strategy",
-      text: "We understand your goals, audience, and platform requirements to craft a clear editing strategy before we begin.",
-    },
-    {
-      icon: "edit",
-      title: "Editing & Storytelling",
-      text: "Our editors transform your raw footage into a compelling narrative using clean cuts, smooth transitions, and dynamic pacing.",
-    },
-    {
-      icon: "polish",
-      title: "Optimization & Enhancement",
-      text: "We enhance visuals with color grading, sound design, motion graphics, and retention-focused adjustments.",
-    },
-  ] as const, // placeholder
-  stat: { value: "48h", label: "Avg Turnaround" }, // placeholder
+// About (replaces "How it works", 2026-10-23). Layout from the client's reference screenshot; all copy is Saif's real data.
+export const about = {
+  title: "About Me",
+  name: site.name,
+  bio: [site.bio[0], site.bio[3]],
+  cta: { label: "Get In Touch", href: "/contact" },
+  creatorsTitle: ["Creators", "Worked With"],
+  creators: site.clients.map((c) => c.name),
+  statsTitle: "Numbers That Speak Volumes",
+  stats: [
+    { value: 2000, suffix: "+", label: "Projects completed" },
+    { value: 10, suffix: "+", label: "Years editing experience" },
+    { value: 50, suffix: "+", label: "Clients worked with" },
+    { value: 5, suffix: "+", label: "Years in the creative industry" },
+  ],
 };
 
 // Replaces the template's "Meet our team". Placeholder: video IDs are Saif's own uploads until client testimonial links arrive.
@@ -123,36 +125,55 @@ export const pricing = {
   cta: { label: "Get Started", href: site.contact.whatsappLink },
 };
 
-export const testimonials = {
-  pill: "SUCCESS STORIES",
-  title: "Results That Speak Through Our Clients",
+// Replaces the template's "Success Stories" slider. Layout inspired by clipse.framer.website's feature grid;
+// every claim comes from Saif's real data in site.ts (services, approach, tools, consultation).
+export const features = {
+  pill: "FEATURES",
+  title: "Everything your story needs",
+  accent: "story",
+  summary: "I focus on more than just making a video look good.",
   items: [
     {
-      quote:
-        "Before partnering with them, our videos were decent but inconsistent in retention. Their editing strategy, pacing adjustments, and storytelling structure made a huge difference. Within 3 months, our average watch time increased by over 40%, and we started gaining subscribers much faster.",
-      name: "Sarah M.",
-      role: "Operations Lead",
+      art: "story",
+      title: "Story-First Editing",
+      text: "I start with the story, audience and purpose behind each project, then build the edit around it.",
+      steps: ["Story", "Audience", "Purpose"],
+      ring: "10y",
     },
     {
-      quote:
-        "Our videos were okay before, but nothing special in terms of keeping people hooked. After working with them, everything changed—the pacing, the storytelling, all of it. In just 3 months, watch time jumped 40%+, and subscribers started coming in way faster.",
-      name: "Arafat Khan",
-      role: "Founder, CreatorBoost",
+      art: "platforms",
+      title: "Every Platform Covered",
+      text: "Short-form and long-form edits for YouTube, Reels, Shorts, TikTok and other social platforms.",
+      platforms: ["YouTube", "Reels", "Shorts", "TikTok", "Facebook", "Instagram", "Podcasts", "Courses"],
     },
     {
-      quote:
-        "We knew our content had potential, but it wasn't connecting the way we wanted. Their team completely reshaped how we tell stories. The result? A 40% boost in watch time and a noticeable surge in subscribers in just three months.",
-      name: "Tanvir Hasan",
-      role: "Creative Director",
+      art: "sound",
+      title: "Sound Design",
+      text: "Strong pacing and sound design that give every cut its rhythm.",
     },
     {
-      quote:
-        "Initially, our content struggled with retention consistency. Their optimization of editing flow, pacing, and narrative structure led to measurable improvements—over 40% increase in average watch time within three months, alongside a sharp rise in subscriber acquisition.",
-      name: "Nusrat Jahan",
-      role: "Growth Strategist",
+      art: "tools",
+      title: "Pro Toolkit",
+      text: `Edited, animated and finished in ${site.tools.join(", ")}.`,
+      tools: [
+        { label: "Pr", name: "Premiere Pro", color: "#9999ff", level: 0.95 },
+        { label: "Ae", name: "After Effects", color: "#d291ff", level: 0.9 },
+        { label: "Ps", name: "Photoshop", color: "#31a8ff", level: 0.75 },
+      ],
     },
-  ], // placeholder
-};
+    {
+      art: "motion",
+      title: "Motion Graphics & VFX",
+      text: "Motion graphics, animations and visual effects that make the content more engaging.",
+      chips: ["Titles", "Motion", "VFX", "3D"],
+    },
+    {
+      art: "brand",
+      title: "Brand Consulting",
+      text: "Visual direction, content strategy and brand positioning, so every video doesn't just look better but communicates better.",
+    },
+  ],
+} as const;
 
 // New section (not in the template). All entries are placeholders until real coverage + podcast links arrive.
 export const community = {
@@ -206,25 +227,40 @@ export const insights = {
   ], // placeholder
 };
 
-export const cta = {
-  title: "Together, we can create something amazing", // placeholder
-  text: "Ready to elevate your brand? We're here to bring your ideas to life and create a digital journey your audience will love.", // placeholder
-};
+// Contact (homepage section + /contact page). Channels are Saif's real details; the form does not send yet —
+// submitting only shows a confirmation (client asked for no delivery for now, 2026-10-23).
+export const contact = {
+  pill: "CONTACT",
+  title: site.cta.replace("Together", "together"),
+  text: "Tell me about your project and I'll get back to you with ideas, timelines and next steps.",
+  pageTitle: "Let's talk about your next video",
+  pageText: "YouTube videos, reels, ads, podcasts or brand films — share a few details and I'll reply personally.",
+  projectTypes: site.projectTypes,
+  budgets: ["Under $500", "$500 – $1,500", "$1,500 – $5,000", "$5,000+", "Not sure yet"],
+  channels: [
+    { label: "Email", value: site.contact.email, href: `mailto:${site.contact.email}`, icon: "mail" },
+    { label: "WhatsApp", value: site.contact.whatsappDisplay, href: site.contact.whatsappLink, icon: "whatsapp" },
+    { label: "Based in", value: site.location, href: null, icon: "pin" },
+  ],
+  success: "Thanks! Your message has been received — I'll get back to you soon.",
+} as const;
 
 export const footer = {
+  title: site.cta.replace("Together", "together"),
+  text: site.title,
   navTitle: "Navigation",
   nav: [
-    { label: "Home", href: "#top" },
-    { label: "Services", href: "#services" },
-    { label: "Work", href: "#work" },
-    { label: "Testimonials", href: "#testimonials" },
+    { label: "Home", href: "/#top" },
+    { label: "Services", href: "/#services" },
+    { label: "Work", href: "/#work" },
+    { label: "Pricing", href: "/#pricing" },
+    { label: "Podcast", href: "/#community" },
   ],
-  moreTitle: "Additional",
-  more: [
-    { label: "Pricing", href: "#pricing" },
-    { label: "Podcast", href: "#community" },
-    { label: "Blog", href: "#insights" },
-    { label: "FAQ", href: "#faq" },
+  contactTitle: "Contact",
+  contact: [
+    { label: "Contact page", href: "/contact" },
+    { label: "Email", href: `mailto:${site.contact.email}` },
+    { label: "WhatsApp", href: site.contact.whatsappLink },
   ],
-  followTitle: "Follow Us",
+  wordmark: site.name.toLowerCase().replace(" ", ""),
 };

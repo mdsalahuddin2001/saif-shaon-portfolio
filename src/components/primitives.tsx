@@ -66,9 +66,18 @@ export const h2 = "text-4xl/none tracking-[-0.06em] md:text-[44px]/none lg:text-
 export const h3 = "text-[28px]/[1.2] tracking-[-0.055em] md:text-[32px]/[1.2] lg:text-4xl/[1.2]";
 export const h6 = "text-xl/[1.2] md:text-2xl/[1.2] lg:text-[28px]/[1.2]";
 
-type HeadProps = { pill: string; title: string; align?: "center" | "left"; className?: string; children?: ReactNode };
+type HeadProps = {
+  pill: string;
+  title: string;
+  /** Word in `title` to colour with the accent. */
+  accent?: string;
+  align?: "center" | "left";
+  className?: string;
+  children?: ReactNode;
+};
 
-export function SectionHead({ pill, title, align = "center", className, children }: HeadProps) {
+export function SectionHead({ pill, title, accent, align = "center", className, children }: HeadProps) {
+  const [before, after] = accent ? title.split(accent) : [title, undefined];
   return (
     <Reveal
       className={cn(
@@ -78,7 +87,11 @@ export function SectionHead({ pill, title, align = "center", className, children
       )}
     >
       <Pill>{pill}</Pill>
-      <h2 className={cn(h2, "text-balance")}>{title}</h2>
+      <h2 className={cn(h2, "text-balance")}>
+        {before}
+        {after !== undefined && <span className="text-accent">{accent}</span>}
+        {after}
+      </h2>
       {children}
     </Reveal>
   );
