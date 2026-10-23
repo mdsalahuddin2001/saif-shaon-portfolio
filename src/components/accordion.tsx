@@ -1,46 +1,52 @@
 "use client";
 
+import { Plus } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import { useId, useState, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
-import { Icon } from "./primitives";
 
-type Props = { header: ReactNode; children: ReactNode; defaultOpen?: boolean };
+const ease = [0.22, 1, 0.36, 1] as const;
 
-/** Card that expands its body with a height transition; open state gets the blue border + rotated icon. */
-export function AccordionItem({ header, children, defaultOpen = false }: Props) {
-  const [open, setOpen] = useState(defaultOpen);
+/** FAQ card that animates its answer open to its natural height. */
+export function AccordionItem({ question, children }: { question: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
   const id = useId();
   return (
-    <div className={cn("surface rounded-[10px] transition-shadow duration-300", open && "shadow-[inset_0_0_0_1px_var(--color-blue)]")}>
+    <div className={cn("rounded-lg border bg-surface transition-colors duration-300", open ? "border-accent-line" : "border-line")}>
       <button
         type="button"
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center justify-between gap-8 p-6 text-left md:gap-4"
+        className="flex w-full items-center justify-between gap-4 px-3 py-5 text-left md:px-4"
       >
-        <span className="min-w-0 flex-1">{header}</span>
-        <span className="icon-gradient flex size-7 shrink-0 items-center justify-center rounded-full">
-          <Icon
-            id="i-plus"
-            color="#000"
-            stroke={2.5}
-            className={cn("size-4 transition-transform duration-300", open && "rotate-45")}
-          />
-        </span>
+        <span>{question}</span>
+        <motion.span
+          animate={{ rotate: open ? 45 : 0 }}
+          transition={{ duration: 0.35, ease }}
+          className={cn(
+            "flex size-8 shrink-0 items-center justify-center rounded-full border transition-colors duration-300",
+            open ? "border-accent bg-accent text-white" : "border-line bg-surface-2",
+          )}
+        >
+          <Plus className="size-4" />
+        </motion.span>
       </button>
-      <div
-        id={id}
-        className={cn(
-          "grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
-          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            id={id}
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.45, ease }}
+            className="overflow-hidden"
+          >
+            <p className="px-3 pb-5 text-base text-muted md:px-4">{children}</p>
+          </motion.div>
         )}
-      >
-        <div className="min-h-0 overflow-hidden">
-          <div className="px-6 pb-6">{children}</div>
-        </div>
-      </div>
+      </AnimatePresence>
     </div>
   );
 }

@@ -1,40 +1,51 @@
 # Saif Shaon Portfolio — Progress
 
-_Last updated: 2026-09-28 (v6)_
+_Last updated: 2026-10-23 (v7.1)_
 
 ## Stack
-Next.js 16.3.6 (App Router, Turbopack) · React 19.2 · TypeScript · Tailwind v4 · shadcn/ui (`base-nova`, Base UI primitives — use `render` prop, not `asChild`) · pnpm 11.9
+Next.js 16.3.6 (App Router, Turbopack) · React 19.2 · TypeScript · Tailwind v4 · next-themes · motion 14 · lucide-react · pnpm 11.9
 
-## Current design (v6 · Cliplab clone) — chosen 2026-09-28
-- **What:** 1:1 rebuild of https://cliplabstudio.framer.ai/ (option B: its copy + media kept as **placeholders**). Values measured from the live site's computed styles at 1440 / 1000 / 390px.
-- **Tokens (`globals.css`):** bg `#000103`, text `#fafafa`, muted `#a8a8a8`, blue `#0063BA` / `#007ABB`, lime `#D5FF00`, line `rgb(255 255 255/10%)`. Fonts: Inter + La Belle Aurore (signature). Breakpoints match Framer: `md` 810px, `lg` 1200px.
-- **Sections:** fixed glass nav (mobile menu) → hero (pill, split-text title, CTA, avatars, video with play) + logo marquee → Who We Are (letter reveal + counters) → Why Chose Us (6 cards) → Curriculum (Join card + 6-module accordion) → Student Works (video marquee) → Pricing (2 plans) → Mentor card → Testimonials (6) → FAQ accordion → footer + "cliplab" wordmark.
-- **Motion:** letter blur-in headings, blur/fade reveals, hover text-swap on buttons/nav/socials, counters, marquees, accordion height transitions. All disabled with `prefers-reduced-motion`.
-- **Not cloned:** Framer's own "Made in Framer" / "Try Latest Template" promo badges. `/contact` and legal pages aren't built; those links point to `#contact` / `#`.
+## Current design (v7 · Cinevo-X layout) — chosen 2026-10-23
+- **What:** layout, spacing, type and colour rebuilt to match https://cinevo-x.webflow.io/, measured from its CSS and computed styles at 1440 and 390px. The template's copy is used as **placeholders** (client's choice). Its images and Cinevo branding are **not** used.
+- **Client changes vs template:** light + dark mode (`next-themes`, follows the system setting, toggle in the nav); clean hero and footer with no video or background image; "Meet our team" → **video testimonials** (same fanned cards, YouTube in a dialog); new **"Community Feature and Podcast"** section (featured + 2 podcast videos, 3 media-coverage cards).
+- **Tokens (`globals.css`):** dark bg `#080705`, surface `#100f0d` / `#1f1d1d`, text `#ebefea`, muted `#aba9a9`; light bg `#f7f6f3`, surface `#fff` / `#efede9`, text `#14110f`, muted `#5f5a55` (the light palette is derived, since the template is dark-only). Accent `#cc1200`. Fonts: Manrope 500 (headings, −0.06em), Geist (body 18/1.4). Breakpoints: `md` 768, `lg` 992 (Webflow).
+- **Sections:** floating nav (800px wide, widens on scroll; mobile menu) → hero + client marquee → Services (3) → Work carousel (6, scroll-snap) → How it works (sticky tilted stack + 48h card) → Video testimonials → Pricing (3) → Success stories slider → Community Feature and Podcast → FAQ (2-col) → Insights (3) → CTA card (email → mailto) + footer.
+
+## Motion (v7.1, `motion` package)
+- Global `MotionConfig reducedMotion="user"` in `theme-provider.tsx`: transform animations drop out when the OS asks for reduced motion.
+- `Reveal`: spring fade, rise and de-blur when scrolled into view, once.
+- Video testimonials: the fan (rotate/y/x) is tied to scroll and smoothed with a spring. The cards flatten by the time the row is centred in the viewport. Desktop (≥992) only; mobile is a flat 2×2 grid.
+- How it works: each sticky card tilts back (−5°/−3°) and shrinks to 0.94 as the next card covers it. The orbit in the 48h card rotates with scroll.
+- Video modal (`video-trigger.tsx`): portalled to `<body>`. Backdrop fades in; the panel springs in from 0.92 scale and leaves with an exit animation. The thumbnail shows as a poster and the iframe mounts once the panel settles. Closes on Esc or a click outside; locks page scroll; returns focus to the trigger.
+- Quote slider: slides in the direction of travel with a blur crossfade; the monogram animates; the active dot stretches.
+- FAQ: height animates to its natural size; the + rotates into a red ×.
 
 ## Files
-- `src/app/page.tsx` — composes the sections only. `src/content/home.ts` — all placeholder copy + media paths.
-- `src/components/sections/` — one file per section (hero, about, why, curriculum, works, pricing, mentor, testimonials, faq, footer).
-- `src/components/` — `primitives.tsx` (Icon, Button, Pill, SectionHead, Section, h2/h3/body styles), `socials.tsx`, `reveal.tsx` (Reveal, SplitText, Counter), `nav.tsx`, `hero-video.tsx`, `accordion.tsx`, `sprite.ts` (icons + logos copied from the site).
-- `public/media/` — images + 5 videos downloaded from the site (17 MB).
-- Unused, kept for later: `src/content/site.ts` (Saif's real content), `src/components/site/*`, `theme-provider.tsx`, `src/components/ui/*` (shadcn).
+- `src/content/home.ts` — all homepage copy/media, `placeholder = true`. `src/content/site.ts` — Saif's real data (contact, socials, clients, YouTube IDs, project types). home.ts pulls from it.
+- `src/components/sections/*` — one file per section. `primitives.tsx` (Container, Section, Button, Pill, SectionHead, Logo, SocialIcon, type scales), `reveal.tsx`, `nav.tsx`, `theme-toggle.tsx`, `video-trigger.tsx` (thumbnail → `<dialog>` YouTube player), `accordion.tsx`.
+- Removed in v7: all Cliplab sections and helpers, `components/site/*`, `public/media/*` (17 MB of Cliplab assets).
 
-## QA (v6)
-- ✅ `tsc`, `pnpm lint`, `pnpm build` pass.
-- ✅ Page height vs reference: 10575 vs 10605px (1440), 12755 vs 12693px (390). Section tops within ~15px.
-- ✅ Headless Chrome: FAQ + curriculum accordions toggle, hero video plays, anchor links land under the nav, mobile menu opens, no horizontal overflow at 390px, no console errors.
-- ⚠️ Tablet (810–1199) is interpolated from one 1000px sample and not pixel-checked.
-- ⚠️ Licensing: Cliplab is a paid Framer template. Its copy, photos, videos and wordmark must be replaced (or the template licensed) before this goes live.
+## Placeholders to replace (all in `src/content/home.ts`)
+1. **Video testimonials:** 4 client YouTube links + name/role. They currently reuse Saif's own uploads.
+2. **Podcast:** 3 YouTube links + episode title + show name.
+3. **Media coverage:** 3 posts (outlet, headline, date, URL; optional image).
+4. All template copy: hero, services, work titles/tags, process, pricing, text testimonials, FAQ answers 2–4, insights posts, CTA.
+5. Text-testimonial portraits: a monogram panel stands in, since no stranger's portrait is used.
+6. Logo mark: "SS" monogram until Saif supplies a logo.
 
-## Content still needed from Saif (to replace Cliplab placeholders)
-1. Showreel link (hero video).
-2. Baap ka beta x GoodWE video + thumbnail.
-3. More client work (Reels/Shorts).
-4. Profile photo, testimonials, tagline, process, LinkedIn, logo.
+## QA (v7)
+- ✅ `tsc`, `pnpm build` pass; `pnpm lint` has 0 errors (1 old warning in `postcss.config.mjs`).
+- ✅ Headless Chrome at 1440 (dark + light) and 390: no horizontal overflow; theme toggle switches the bg (`#080705` ↔ `#f7f6f3`); video dialog opens and closes with the nocookie embed; FAQ expands; mobile menu opens; 0 broken images; every nav anchor target exists.
+- ✅ v7.1: frames captured at several scroll positions confirm the fan goes from fanned to flat and the process cards tilt back; the modal was captured mid-entrance and settled, closes on Esc, restores scroll and focus; the slider and FAQ were captured mid-transition. 0 console errors or warnings.
+- ⚠️ Not checked: tablet (768–991) pixel accuracy, and keyboard focus styles (browser defaults).
+- ⚠️ YouTube tutorials 2 and 4 have pillarbox bars baked into their thumbnails, so placeholders skip them.
+- ⚠️ The CTA email form has no backend; it opens a `mailto:` to Saif.
 
 ## Version log
 | Ver | Date | Change |
 |---|---|---|
+| v7.1 | 2026-10-23 | Added `motion`: scroll-linked fan → flat on video testimonials, scroll-linked tilt on the process stack, animated video modal (portal, spring, poster, Esc/focus/scroll lock), directional quote slider, spring reveals, FAQ height animation. |
+| v7 | 2026-10-23 | Replaced the Cliplab clone with a Cinevo-X layout match (Manrope/Geist, #080705/#cc1200). Added light/dark mode, clean hero + footer, video testimonials (replacing team), and the new Community Feature and Podcast section. Deleted Cliplab media/components. |
 | v1 | 2026-09-24 | Scaffold + editorial/cinematic homepage (serif, timecode labels). **Rejected** by client. |
 | v2 | 2026-09-24 | Full redesign to the reference sites' style (Satoshi, pill nav, split hero, bento, filterable work grid, marquee). Placeholder images added. **Rejected.** |
 | v3 | 2026-09-24 | 4 homepage variants for client to choose: `/v1` Showreel (Anton+Inter, black/lime), `/v2` Clean Light (Bricolage+DM Sans, off-white/orange), `/v3` Bold Type (Space Grotesk+JetBrains Mono, paper/ink), `/v4` Centered Glow (Sora, navy/blue). Index at `/variants`. `/` still v2. |

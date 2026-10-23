@@ -1,27 +1,26 @@
 import type { Metadata } from "next";
-import { Inter, La_Belle_Aurore } from "next/font/google";
+import { Geist, Manrope } from "next/font/google";
+
+import { ThemeProvider } from "@/components/theme-provider";
+import { site } from "@/content/site";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-
-const belle = La_Belle_Aurore({
-  variable: "--font-belle",
-  subsets: ["latin"],
-  weight: "400",
-});
+const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
+const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Cliplab Studio",
-  description: "We create high-energy, engaging edits that keep viewers hooked and help you grow your audience.",
+  title: `${site.name} — Video Editor`,
+  description: site.title,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${belle.variable}`}>
-      <body className="min-h-svh">{children}</body>
+    <html lang="en" className={`${geist.variable} ${manrope.variable}`} suppressHydrationWarning>
+      <body className="min-h-svh">
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          {children}
+        </ThemeProvider>
+      </body>
     </html>
   );
 }

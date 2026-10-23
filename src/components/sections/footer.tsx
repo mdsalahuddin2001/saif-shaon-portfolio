@@ -1,59 +1,124 @@
-import { Reveal, SplitText } from "@/components/reveal";
-import { Socials } from "@/components/socials";
-import { Button, body } from "@/components/primitives";
-import { footer } from "@/content/home";
-import { cn } from "@/lib/utils";
+"use client";
 
+import { useState, type FormEvent } from "react";
+
+import { cta, footer, nav } from "@/content/home";
+import { site } from "@/content/site";
+import { Container, h2, Logo, SocialIcon } from "../primitives";
+import { Reveal } from "../reveal";
+
+const colTitle = "text-lg";
+const link = "text-lg transition-colors hover:text-accent";
+
+// Clean variant of the template's CTA + footer: flat surfaces, no background image or gradient blobs.
 export function Footer() {
-  return (
-    <footer id="contact" className="bg-[linear-gradient(180deg,rgb(255_255_255/5%)_0%,rgb(9_0_189/5%)_100%)] px-5 pt-10 md:px-[30px] md:pt-20 lg:px-5 lg:pt-[100px]">
-      <div className="mx-auto flex max-w-[1320px] flex-col gap-10 md:flex-row md:justify-between">
-        <div className="flex flex-col items-start">
-          <SplitText as="h3" lines={footer.title} className="text-2xl/[1.2] font-medium tracking-[-0.02em] lg:text-[32px]" />
-          <Reveal as="p" delay={0.15} className={cn(body, "mt-4 max-w-[300px]")}>
-            {footer.text}
-          </Reveal>
-          <Reveal delay={0.2} className="mt-4">
-            <Button href="#pricing">Enroll Now for $299</Button>
-          </Reveal>
-          <Socials className="mt-6 pl-2" />
-        </div>
-        <div className="flex gap-16 lg:gap-[170px]">
-          {footer.columns.map((col) => (
-            <div key={col.title} className="lg:w-[146px]">
-              <p className="text-sm/[19.6px] text-muted">{col.title}</p>
-              <ul className="mt-2.5 flex flex-col gap-2.5">
-                {col.links.map((l) => (
-                  <li key={l.label}>
-                    <a href={l.href} className="block text-sm/[1.4] transition-colors hover:text-muted lg:text-base/[1.4]">
-                      {l.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </div>
+  const [sent, setSent] = useState(false);
+  // No form backend yet: open the visitor's mail app addressed to Saif.
+  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const from = new FormData(e.currentTarget).get("email");
+    window.location.href = `mailto:${site.contact.email}?subject=${encodeURIComponent("New project enquiry")}&body=${encodeURIComponent(`Reply to: ${from}`)}`;
+    setSent(true);
+  };
 
-      <div className="mx-auto mt-16 max-w-[1400px] border-t border-line lg:mt-[80px]">
-        <div className="flex flex-col gap-2 px-2 py-6 md:flex-row md:items-center md:justify-between lg:px-12">
-          <p className="text-sm/[1.3] tracking-[0.02em] text-white/60">{footer.copyright}</p>
-          <p className="text-sm/[1.4] text-muted">
-            {footer.credit.label}{" "}
-            <a href={footer.credit.href} target="_blank" rel="noreferrer" className="text-base text-fg">
-              {footer.credit.name}
-            </a>
-          </p>
-        </div>
-        {/* Wordmark sized to container width: "cliplab" at 24px Inter Bold is 72.84px wide. */}
-        <div
-          aria-hidden
-          className="mx-auto aspect-[1320/300] max-w-[1320px] overflow-hidden [container-type:inline-size] [mask-image:linear-gradient(0deg,rgb(0_0_0/4%)_0%,#000_80%)] lg:mx-10 xl:mx-auto"
-        >
-          <p className="text-[32.95cqw]/[0.9] font-bold tracking-[-0.035em] whitespace-nowrap">{footer.wordmark}</p>
-        </div>
-      </div>
+  return (
+    <footer id="contact">
+      <section className="py-16">
+        <Container>
+          <Reveal className="card flex flex-col items-center rounded-2xl px-5 py-16 text-center md:py-24">
+            <h2 className={`${h2} max-w-[500px] text-balance`}>{cta.title}</h2>
+            <p className="mt-6 max-w-[480px]">{cta.text}</p>
+            <form onSubmit={onSubmit} className="mt-6 flex w-full max-w-[500px] flex-col gap-4 sm:flex-row">
+              <label htmlFor="cta-email" className="sr-only">
+                Email
+              </label>
+              <input
+                id="cta-email"
+                name="email"
+                type="email"
+                required
+                placeholder="Your Email Address"
+                className="h-12 min-w-0 flex-1 rounded-lg border border-line-strong bg-transparent px-3 text-base tracking-normal placeholder:text-muted focus:border-accent focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="h-12 rounded-lg border border-accent bg-accent px-6 text-base font-medium tracking-normal text-white transition-colors hover:bg-white hover:text-accent"
+              >
+                Submit
+              </button>
+            </form>
+            <p aria-live="polite" className="mt-4 text-base tracking-normal text-muted">
+              {sent ? "Thank you! Your mail app should open now." : "We'll only use your email to reply to you."}
+            </p>
+          </Reveal>
+        </Container>
+      </section>
+
+      <section className="border-t border-line py-16">
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-[1fr_auto_auto_auto] lg:gap-x-[clamp(4rem,9vw,8rem)]">
+            <div className="flex flex-col gap-10 lg:gap-24">
+              <Logo name={nav.brand} showName />
+              <dl className="flex flex-col gap-6 text-lg">
+                <div>
+                  <dt className="text-muted">Email</dt>
+                  <dd>
+                    <a href={`mailto:${site.contact.email}`} className={link}>
+                      {site.contact.email}
+                    </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-muted">WhatsApp</dt>
+                  <dd>
+                    <a href={site.contact.whatsappLink} className={link}>
+                      {site.contact.whatsappDisplay}
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:contents">
+              {[
+                { title: footer.navTitle, links: footer.nav },
+                { title: footer.moreTitle, links: footer.more },
+              ].map((col) => (
+                <nav key={col.title} aria-label={col.title}>
+                  <p className={colTitle}>{col.title}</p>
+                  <ul className="mt-8 flex flex-col gap-4">
+                    {col.links.map((l) => (
+                      <li key={l.label}>
+                        <a href={l.href} className={link}>
+                          {l.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              ))}
+              <div>
+                <p className={colTitle}>{footer.followTitle}</p>
+                <ul className="mt-8 flex flex-col gap-4">
+                  {site.socials.map((s) => (
+                    <li key={s.label}>
+                      <a href={s.href} target="_blank" rel="noreferrer" className={`${link} flex items-center gap-3`}>
+                        <SocialIcon label={s.label} />
+                        {s.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div className="mt-16 flex flex-col gap-3 border-t border-line pt-6 text-base tracking-normal text-muted md:flex-row md:justify-between">
+            <p>
+              © {new Date().getFullYear()} {site.name}. All rights reserved.
+            </p>
+            <p>{site.location}</p>
+          </div>
+        </Container>
+      </section>
     </footer>
   );
 }

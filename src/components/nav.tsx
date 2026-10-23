@@ -1,57 +1,84 @@
 "use client";
 
-import { useState } from "react";
+import { Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
 
-import { nav } from "@/content/home";
+import { bookCall, nav } from "@/content/home";
 import { cn } from "@/lib/utils";
-import { Swap } from "./primitives";
+import { Button, Logo } from "./primitives";
+import { ThemeToggle } from "./theme-toggle";
 
+/** Floating bar: 800px wide over the hero, widens to the full container once the page scrolls. */
 export function Nav() {
+  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
-      <nav className="bg-glass backdrop-blur-[5px]">
-        <div className="mx-auto flex h-[52px] max-w-[1440px] items-center justify-between px-5 md:h-[58px] md:px-[30px] lg:px-[60px]">
-          <a href="#hero" className="text-base/[1.3] font-medium tracking-[-0.01em] md:text-lg/[1.3] lg:text-xl/[1.3]">
-            {nav.brand}
+    <header className="fixed inset-x-0 top-0 z-50 px-5 py-4 md:px-10">
+      <div
+        className={cn(
+          "mx-auto rounded-lg border border-line bg-bg/80 backdrop-blur-md transition-[max-width] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          scrolled || open ? "max-w-[1360px]" : "max-w-[800px]",
+        )}
+      >
+        <nav aria-label="Main" className="flex items-center justify-between gap-4 p-3">
+          <a href="#top" aria-label={`${nav.brand} — home`} className="px-1">
+            <Logo name={nav.brand} />
           </a>
-          <ul className="hidden items-center gap-[18px] md:flex">
-            {nav.links.map((l) => (
-              <li key={l.href}>
-                <a href={l.href} className="hover-swap block text-sm/[19.6px]">
-                  <Swap offset="30px">{l.label}</Swap>
-                </a>
-              </li>
-            ))}
-          </ul>
-          <button
-            type="button"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen((o) => !o)}
-            className="hover-swap text-sm/[19.6px] md:hidden"
-          >
-            <Swap offset="30px">{open ? "Close" : "Menu"}</Swap>
-          </button>
-        </div>
+          <div className="flex items-center gap-1">
+            <ul className="hidden items-center lg:flex">
+              {nav.links.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} className="block rounded-full px-4 py-3 text-base font-medium transition-colors hover:text-accent">
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <ThemeToggle />
+            <Button href={bookCall.href} className="max-lg:hidden">
+              {bookCall.label}
+            </Button>
+            <button
+              type="button"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen((o) => !o)}
+              className="flex size-11 items-center justify-center lg:hidden"
+            >
+              {open ? <X className="size-6" /> : <Menu className="size-6" />}
+            </button>
+          </div>
+        </nav>
         <div
           id="mobile-menu"
-          className={cn(
-            "grid overflow-hidden px-5 transition-[grid-template-rows,opacity] duration-300 md:hidden",
-            open ? "grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0",
-          )}
+          className={cn("grid transition-[grid-template-rows] duration-500 lg:hidden", open ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}
         >
-          <ul className="min-h-0">
-            {nav.links.map((l) => (
-              <li key={l.href}>
-                <a href={l.href} onClick={() => setOpen(false)} className="block border-t border-line py-4 text-base">
-                  {l.label}
-                </a>
+          <div className="min-h-0 overflow-hidden">
+            <ul className="flex flex-col gap-1 border-t border-line p-3">
+              {nav.links.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} onClick={() => setOpen(false)} className="block rounded-lg px-3 py-3 text-lg hover:bg-surface-2">
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+              <li className="pt-2">
+                <Button href={bookCall.href} className="w-full">
+                  {bookCall.label}
+                </Button>
               </li>
-            ))}
-          </ul>
+            </ul>
+          </div>
         </div>
-      </nav>
+      </div>
     </header>
   );
 }

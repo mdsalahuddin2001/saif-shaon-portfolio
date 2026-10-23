@@ -1,32 +1,32 @@
 import { Nav } from "@/components/nav";
-import { About } from "@/components/sections/about";
-import { Curriculum } from "@/components/sections/curriculum";
+import { Community } from "@/components/sections/community";
 import { Faq } from "@/components/sections/faq";
 import { Footer } from "@/components/sections/footer";
 import { Hero } from "@/components/sections/hero";
-import { Mentor } from "@/components/sections/mentor";
+import { Insights } from "@/components/sections/insights";
 import { Pricing } from "@/components/sections/pricing";
+import { Process } from "@/components/sections/process";
+import { Services } from "@/components/sections/services";
 import { Testimonials } from "@/components/sections/testimonials";
-import { Why } from "@/components/sections/why";
-import { Works } from "@/components/sections/works";
-import { Sprite } from "@/components/primitives";
+import { VideoTestimonials } from "@/components/sections/video-testimonials";
+import { Work } from "@/components/sections/work";
 
-// 1:1 clone of cliplabstudio.framer.ai (placeholder content — see src/content/home.ts).
+// Layout mirrors cinevo-x.webflow.io (placeholder copy — see src/content/home.ts).
 export default function Home() {
   return (
     <>
-      <Sprite />
       <Nav />
       <main className="overflow-x-clip">
         <Hero />
-        <About />
-        <Why />
-        <Curriculum />
-        <Works />
+        <Services />
+        <Work />
+        <Process />
+        <VideoTestimonials />
         <Pricing />
-        <Mentor />
         <Testimonials />
+        <Community />
         <Faq />
+        <Insights />
       </main>
       <Footer />
     </>
