@@ -9,8 +9,8 @@
   --breakpoint-md: 768px;
   --breakpoint-lg: 992px;
 
-  --font-sans: var(--font-geist), "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), "Geist", var(--font-bengali), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), "Manrope", var(--font-bengali), ui-sans-serif, system-ui, sans-serif;
   /* Condensed poster face for the hero name (from volta-sunday.framer.media). */
   --font-poster: var(--font-anton), "Anton", Impact, sans-serif;
 

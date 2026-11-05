@@ -2,6 +2,7 @@
 // `placeholder` marks copy taken from the Cinevo-X template or stand-in media — replace before launch.
 // Everything pulled from `site` (contact, socials, clients, YouTube IDs, project types) is Saif's real data.
 import { site } from "./site";
+import { videos, type VideoId } from "./videos";
 
 export const placeholder = true;
 
@@ -69,23 +70,31 @@ export const services = {
   ] as const, // placeholder copy
 };
 
+// Video Solutions: Saif's client work from content.txt (2026-11-05), in the client's order.
+// Creator names and reach figures are as the client supplied them; titles come from YouTube (see videos.ts).
+const creators = [
+  { name: "Baap ka Beta", reach: ["1.6M Facebook followers"], videos: ["NwSDxO0_XaQ", "I3KaSmeSxXk", "xQJ2Mdqwsk8", "EyIS8kbRfD4"] },
+  { name: "Salman Muqtadir", reach: ["1.7M subscribers", "4.9M followers"], videos: ["BEXOJlnG4iM"] },
+  { name: "Ayman Sadiq", reach: ["2.43M subscribers", "6.8M followers"], videos: ["sAR5Ho1YwgQ"] },
+  { name: "Munzereen Shahid", reach: ["2.21M subscribers", "4.9M followers"], videos: ["oq9YVV2-IiQ", "5pqj1XjOX0E"] },
+  { name: "Neyon & on", reach: ["533K subscribers", "1.8M followers"], videos: ["Uu_aY6ubmHs"] },
+  { name: "Nazmul Amin", reach: [], videos: ["bwZjNG7Cf1U"] },
+  { name: "2 Cents Podcast", reach: ["700K subscribers"], videos: ["EnP5ux2Hf9k", "EOHw1uKNy4o"] },
+] satisfies { name: string; reach: string[]; videos: VideoId[] }[];
+
 export const work = {
   pill: "VIDEO SOLUTIONS",
   title: "Editing That Gets You Real Results", // placeholder
-  // Thumbnails are Saif's real YouTube videos; titles/tags are template placeholders.
-  items: [
-    { title: "We Elevate, Not Just Edit", tags: ["69% Reduction in CPR", "Color Correction"], client: site.clients[2].name, video: w1 },
-    { title: "Viral Reels Campaign", tags: ["Short Form", "Reels", "Launch"], client: site.clients[0].name, video: w2 },
-    { title: "Corporate Brand Film", tags: ["Corporate", "BrandStory", "PaidAds"], client: site.clients[1].name, video: t1 },
-    { title: "We Elevate, Not Just Edit", tags: ["69% Reduction in CPR", "Color Correction"], client: site.clients[3].name, video: t3 },
-    { title: "Corporate Brand Film", tags: ["69% Reduction in CPR", "Color Correction"], client: site.clients[4].name, video: w1 },
-    { title: "We Elevate, Not Just Edit", tags: ["69% Reduction in CPR", "Color Correction"], client: site.clients[5].name, video: w2 },
-  ],
+  items: creators.flatMap((c) =>
+    c.videos.map((id) => ({ client: c.name, tags: c.reach, title: videos[id].title, video: id })),
+  ),
 };
 
 // About (replaces "How it works", 2026-10-23). Layout from the client's reference screenshot; all copy is Saif's real data.
 export const about = {
   title: "About Me",
+  // Saif's introduction Short (content.txt, 2026-11-05) — replaces the portrait card.
+  intro: { video: "pQMMC-tJ8oY" as VideoId, title: `${site.name} — Introduction` },
   name: site.name,
   bio: [site.bio[0], site.bio[3]],
   cta: { label: "Get In Touch", href: "/contact" },
@@ -187,11 +196,12 @@ export const community = {
     { outlet: "Outlet name", title: "Interview headline goes here", date: "2026", href: "#" },
   ],
   podcastTitle: "Podcast",
-  podcasts: [
-    { title: "Podcast episode title", show: "Show name", video: t3 },
-    { title: "Podcast episode title", show: "Show name", video: t1 },
-    { title: "Podcast episode title", show: "Show name", video: w1 },
-  ],
+  // Podcast appearances (content.txt, 2026-11-05); the first is featured. Titles + shows from YouTube.
+  podcasts: (["C765WOwOMU0", "s6zoc4pZmHE", "4DGh4d1CjEk"] satisfies VideoId[]).map((id) => ({
+    title: videos[id].title,
+    show: videos[id].channel,
+    video: id,
+  })),
 };
 
 export const faq = {

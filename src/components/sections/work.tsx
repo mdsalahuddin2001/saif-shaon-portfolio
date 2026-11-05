@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { work, yt } from "@/content/home";
 import { cn } from "@/lib/utils";
-import { Container, h3, SectionHead } from "../primitives";
+import { Container, SectionHead } from "../primitives";
 import { VideoTrigger } from "../video-trigger";
 
 const arrow =
@@ -45,22 +45,24 @@ export function Work() {
           ref={track}
           className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-[18px] overflow-x-auto px-5 [scrollbar-width:none] md:-mx-10 md:scroll-px-10 md:px-10"
         >
-          {work.items.map((w, i) => (
-            <li key={i} className="w-[85%] shrink-0 snap-start md:w-[calc((100%-18px)/2)] lg:w-[calc((100%-36px)/3)]">
-              <VideoTrigger video={w.video} title={w.title} className="overflow-hidden rounded-xl">
-                <div className="relative aspect-[452/460] bg-surface-2">
+          {work.items.map((w) => (
+            <li key={w.video} className="w-[85%] shrink-0 snap-start md:w-[calc((100%-18px)/2)] lg:w-[calc((100%-36px)/3)]">
+              <VideoTrigger video={w.video} title={`${w.title} — ${w.client}`} className="overflow-hidden rounded-xl">
+                <div className="relative aspect-[4/5] bg-surface-2 md:aspect-[452/460]">
                   <Image src={yt(w.video)} alt="" fill sizes="(min-width: 992px) 33vw, (min-width: 768px) 50vw, 85vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/30 to-black/80" />
-                  <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-4 p-6 text-center text-white">
+                  <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 p-6 text-center text-white">
                     <span className="font-display text-xl font-bold tracking-tight opacity-90">{w.client}</span>
-                    <h3 className={h3}>{w.title}</h3>
-                    <ul className="flex flex-wrap justify-center gap-2">
-                      {w.tags.map((t) => (
-                        <li key={t} className="rounded-full border border-white/60 px-3 py-2 text-base tracking-normal">
-                          {t}
-                        </li>
-                      ))}
-                    </ul>
+                    <h3 className="line-clamp-2 font-display text-xl/[1.35] font-medium tracking-[-0.02em] md:text-2xl/[1.35]">{w.title}</h3>
+                    {w.tags.length > 0 && (
+                      <ul className="flex flex-wrap justify-center gap-2" aria-label={`${w.client} audience`}>
+                        {w.tags.map((t) => (
+                          <li key={t} className="rounded-full border border-white/60 px-3 py-1.5 text-sm tracking-normal">
+                            {t}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 </div>
               </VideoTrigger>

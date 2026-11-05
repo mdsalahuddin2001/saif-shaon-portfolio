@@ -30,28 +30,29 @@ export function Community() {
       <div className="mt-12 lg:mt-16">
         <SubHead icon={Mic}>{community.podcastTitle}</SubHead>
         <div className="mt-6 grid gap-6 lg:grid-cols-3 lg:gap-8">
-          <Reveal className="lg:col-span-2 lg:row-span-2">
-            <VideoTrigger video={featured.video} title={featured.title} className="h-full overflow-hidden rounded-2xl border border-line">
+          {/* Featured episode: caption overlays the image on desktop; below it on smaller screens so the play button stays clear. */}
+          <Reveal className="card relative flex flex-col overflow-hidden rounded-2xl lg:col-span-2 lg:row-span-2">
+            <VideoTrigger video={featured.video} title={`${featured.title} — ${featured.show}`} className="lg:flex-1">
               <div className="relative aspect-video bg-surface-2 lg:aspect-auto lg:h-full">
                 <Image src={yt(featured.video)} alt="" fill sizes="(min-width: 992px) 66vw, 100vw" className="object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/80" />
-                <div className="absolute inset-x-0 bottom-0 p-5 text-white md:p-6">
-                  <p className="text-sm tracking-normal text-white/70">{featured.show}</p>
-                  <p className={cn(h6, "mt-1")}>{featured.title}</p>
-                </div>
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/80 max-lg:hidden" />
               </div>
             </VideoTrigger>
+            <div className="p-4 lg:pointer-events-none lg:absolute lg:inset-x-0 lg:bottom-0 lg:p-6 lg:text-white">
+              <p className="text-sm tracking-normal text-muted lg:text-white/70">{featured.show}</p>
+              <h4 className={cn(h6, "mt-1 text-lg lg:text-[28px]")}>{featured.title}</h4>
+            </div>
           </Reveal>
           {rest.map((p, i) => (
-            <Reveal key={i} delay={0.1 + i * 0.1} className="card flex flex-col overflow-hidden rounded-2xl">
-              <VideoTrigger video={p.video} title={p.title}>
+            <Reveal key={p.video} delay={0.1 + i * 0.1} className="card flex flex-col overflow-hidden rounded-2xl">
+              <VideoTrigger video={p.video} title={`${p.title} — ${p.show}`}>
                 <div className="relative aspect-video bg-surface-2">
                   <Image src={yt(p.video)} alt="" fill sizes="(min-width: 992px) 33vw, 100vw" className="object-cover" />
                 </div>
               </VideoTrigger>
               <div className="p-4">
                 <p className="text-sm tracking-normal text-muted">{p.show}</p>
-                <p className="mt-1 text-lg">{p.title}</p>
+                <h4 className="mt-1 text-lg">{p.title}</h4>
               </div>
             </Reveal>
           ))}

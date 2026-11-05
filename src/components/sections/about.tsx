@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { about } from "@/content/home";
 import { cn } from "@/lib/utils";
-import { Portrait } from "../portrait";
+import { InlineVideo } from "../inline-video";
 import { Button, h2, Section } from "../primitives";
 import { Reveal } from "../reveal";
 import { Socials } from "./contact";
@@ -45,16 +45,21 @@ function Stat({ value, suffix, label, i }: (typeof about.stats)[number] & { i: n
   );
 }
 
-// Replaces "How it works". Layout from the client's reference: portrait card + bio, a "creators worked with"
+// Replaces "How it works". Layout from the client's reference: intro video card (Saif's Short) + bio, a "creators worked with"
 // avatar strip, and four count-up stats. No client photos yet, so the avatars are greyscale initials (name on hover).
 export function About() {
   const creators = [...about.creators, ...about.creators];
   return (
     <Section id="about">
-      <div className="mx-auto grid max-w-[920px] items-center gap-10 md:grid-cols-[376fr_460fr] md:gap-12">
-        <Reveal className="relative flex aspect-[376/410] items-end justify-center overflow-hidden rounded-2xl border border-line bg-surface-2">
-          <Portrait sizes="(min-width: 768px) 376px, 100vw" className="object-cover" />
-          <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-surface-2 to-transparent" />
+      <div className="mx-auto grid max-w-[920px] items-center gap-10 md:grid-cols-[320fr_460fr] md:gap-12">
+        {/* Intro Short (vertical) in place of the portrait; plays inside the card on click. */}
+        <Reveal className="mx-auto w-full max-w-[340px]">
+          <InlineVideo
+            video={about.intro.video}
+            title={about.intro.title}
+            sizes="(min-width: 768px) 340px, 90vw"
+            className="aspect-[9/16] rounded-2xl border border-line"
+          />
         </Reveal>
 
         <Reveal delay={0.1}>

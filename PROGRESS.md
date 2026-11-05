@@ -1,6 +1,6 @@
 # Saif Shaon Portfolio — Progress
 
-_Last updated: 2026-10-23 (v7.6)_
+_Last updated: 2026-11-05 (v7.7)_
 
 ## Stack
 Next.js 16.3.6 (App Router, Turbopack) · React 19.2 · TypeScript · Tailwind v4 · next-themes · motion 14 · lucide-react · pnpm 11.9
@@ -22,8 +22,17 @@ Next.js 16.3.6 (App Router, Turbopack) · React 19.2 · TypeScript · Tailwind v
 - Coded illustrations that start when scrolled into view: the ring fills and the checklist ticks off, two rows of platform chips scroll in opposite directions, equalizer bars pulse, tool bars fill, the player playhead runs while the chips cycle, the "after" lines draw in.
 - The text-testimonial slider and its 4 placeholder quotes were removed (the video testimonials stay).
 
+## Real videos (v7.7, from the client's content.txt, 2026-11-05)
+- `src/content/videos.ts`: registry of all 16 supplied YouTube IDs with real title, channel, upload date and length (YouTube oEmbed + watch-page data, fetched 2026-11-05).
+- **Video Solutions** (`#work`): 12 client videos in the client's order — Baap ka Beta ×4, Salman Muqtadir, Ayman Sadiq, Munzereen Shahid ×2, Neyon & on, Nazmul Amin, 2 Cents Podcast ×2. Each card shows the creator, the real title (2-line clamp) and the reach figures the client supplied as tags; the template's fake tags are gone. Cards are 4:5 on phones so the play button clears the text.
+- **Podcast** (`#community`): Branding Bangladesh (featured), Victor, The H Stories. Real titles + show names. The featured caption sits below the image on phones/tablet. Media-coverage cards are still placeholders.
+- **About**: the portrait card is now the intro Short (`pQMMC-tJ8oY`, 13 s, vertical) in a 9:16 card that plays in place on click (`InlineVideo`).
+- **Performance**: no YouTube iframes on load. The work/podcast popups and the About player mount the embed (youtube-nocookie) only on click; thumbnails go through next/image lazy loading. Noto Sans Bengali is a non-preloaded fallback (unicode-range) for the Bangla titles.
+- **SEO**: homepage JSON-LD (`src/lib/structured-data.ts`) — `Person` (Saif) + 16 `VideoObject`s with name, description, thumbnails, uploadDate, ISO duration, embedUrl, url and channel author; `<` escaped per the Next JSON-LD guide. Every play control is labelled "Play: <title> — <creator/show>". Metadata now has a fuller description + Open Graph (profile, portrait image).
+- Not changed (not in content.txt): the hero "Latest work" card and the placeholder video testimonials.
+
 ## About (v7.5) — replaces "How it works"; layout from the client's reference screenshot
-- Portrait card (shared `Portrait` component, `portrait` in `home.ts` → silhouette **placeholder** until a photo is set; the hero uses the same setting) beside "About Me", the name in red, two verbatim paragraphs from `site.bio`, round socials, and a "Get In Touch" button → `/contact`.
+- (v7.7: the portrait card was replaced by the intro video — see above.) Originally: portrait card (shared `Portrait` component, `portrait` in `home.ts` → silhouette **placeholder** until a photo is set; the hero uses the same setting) beside "About Me", the name in red, two verbatim paragraphs from `site.bio`, round socials, and a "Get In Touch" button → `/contact`.
 - "Creators Worked With": a scrolling strip of greyscale initials tiles for Saif's 6 real clients. They turn red on hover and the strip pauses. No client photos, so no stranger faces are used. Names are exposed to screen readers via a hidden list.
 - "Numbers That Speak Volumes": 2,000+ projects · 10+ years editing · 50+ clients · 5+ years in the creative industry (all from site.ts/bio), counting up on scroll.
 - The old process section, its tilted-stack animation and the `how` content were deleted.
@@ -67,6 +76,7 @@ Next.js 16.3.6 (App Router, Turbopack) · React 19.2 · TypeScript · Tailwind v
 ## Version log
 | Ver | Date | Change |
 |---|---|---|
+| v7.7 | 2026-11-05 | Real videos from content.txt: 12 Video Solutions cards (creator, real title, reach), 3 podcasts, About intro Short (plays in place). VideoObject + Person JSON-LD, OG metadata, Bengali font fallback, click-to-load embeds. Mobile fixes for the work cards + featured podcast caption. |
 | v7.6 | 2026-10-23 | Hero now uses Saif's real transparent photo (`hero.photo`); `Portrait` takes a `src` override; per-breakpoint placement (behind the name on phones, offset right on tablet). |
 | v7.5 | 2026-10-23 | Replaced "How it works" with an About section (portrait card + real bio, socials, Get In Touch, creators strip, 4 count-up stats from real data). Portrait placeholder moved to the shared `Portrait` component. |
 | v7.4 | 2026-10-23 | Footer rebuilt with the Cliplab structure (CTA + socials, link columns, divider, giant fading "saifshaon" wordmark). New homepage contact section + dedicated `/contact` page with a shared, validated form (confirmation only, no sending). Nav gets Contact; links are now `/#…` via `next/link`. |
