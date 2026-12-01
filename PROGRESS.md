@@ -1,6 +1,6 @@
 # Saif Shaon Portfolio — Progress
 
-_Last updated: 2026-11-05 (v7.7)_
+_Last updated: 2026-12-01 (v7.8)_
 
 ## Stack
 Next.js 16.3.6 (App Router, Turbopack) · React 19.2 · TypeScript · Tailwind v4 · next-themes · motion 14 · lucide-react · pnpm 11.9
@@ -21,6 +21,15 @@ Next.js 16.3.6 (App Router, Turbopack) · React 19.2 · TypeScript · Tailwind v
 - 6 cards in a 12-col bento (4·5·3 / 3·4·5) on desktop, 2 columns on tablet, 1 on phones. Copy comes only from Saif's real data: Story-First Editing, Every Platform Covered, Sound Design, Pro Toolkit (Pr/Ae/Ps), Motion Graphics & VFX, Brand Consulting.
 - Coded illustrations that start when scrolled into view: the ring fills and the checklist ticks off, two rows of platform chips scroll in opposite directions, equalizer bars pulse, tool bars fill, the player playhead runs while the chips cycle, the "after" lines draw in.
 - The text-testimonial slider and its 4 placeholder quotes were removed (the video testimonials stay).
+
+## Masterclass page (v7.8) — `/masterclass`, layout from starconnect.com/webinar/17
+- Content: `src/content/masterclass.ts`, the client's text verbatim (2026-12-01): "Live Editing Masterclass by Saif Shaon || Session 02", intro, ৳999 / 3 classes, 6 modules, audience, outcomes, software, format.
+- Layout: Back link → wide poster slot → share button (native share sheet on phones, copies the link elsewhere) → title + "By Saif Shaon 🇧🇩 · Video Editor" + chips → **Description** (collapsed at 420px with a fade; animated Read more / Show less) holding fee, numbered module cards, audience and outcomes → **Good to know** (Format, Software) → sticky enrol card (fee, Enroll on WhatsApp, "Get help from Saif Shaon", contact link). Phones/tablet: the enrol card becomes a fixed bottom bar (with a spacer so the footer stays readable).
+- Booking: WhatsApp with a pre-filled Bangla message (`masterclass.enroll.href`). Swap it for a payment/booking link later.
+- **Placeholder:** `masterclass.poster` is `null`, so a typographic "Live Editing Masterclass / Session 02" panel fills the slot. Set it to the Session 02 poster path (wide, about 1280×470) and the page shows it with a blurred full-width backdrop like the reference.
+- Not shown (not supplied): date, time, seats, duration, refund policy.
+- SEO: page title, description and OG; `Course` JSON-LD (provider Saif, inLanguage bn, 6 `teaches`, Offer ৳999 BDT, online CourseInstance). No schedule is claimed.
+- Nav and footer gained "Masterclass". The title's "||" is styled (red, spaced) so it doesn't read as a Roman "II"; the text is unchanged.
 
 ## Real videos (v7.7, from the client's content.txt, 2026-11-05)
 - `src/content/videos.ts`: registry of all 16 supplied YouTube IDs with real title, channel, upload date and length (YouTube oEmbed + watch-page data, fetched 2026-11-05).
@@ -76,6 +85,7 @@ Next.js 16.3.6 (App Router, Turbopack) · React 19.2 · TypeScript · Tailwind v
 ## Version log
 | Ver | Date | Change |
 |---|---|---|
+| v7.8 | 2026-12-01 | New `/masterclass` page (StarConnect webinar layout, our design system): verbatim class content, collapsible description, sticky enrol card / mobile bottom bar, WhatsApp enrolment, share button, Course JSON-LD; poster slot awaiting the client's image. Nav + footer links. |
 | v7.7 | 2026-11-05 | Real videos from content.txt: 12 Video Solutions cards (creator, real title, reach), 3 podcasts, About intro Short (plays in place). VideoObject + Person JSON-LD, OG metadata, Bengali font fallback, click-to-load embeds. Mobile fixes for the work cards + featured podcast caption. |
 | v7.6 | 2026-10-23 | Hero now uses Saif's real transparent photo (`hero.photo`); `Portrait` takes a `src` override; per-breakpoint placement (behind the name on phones, offset right on tablet). |
 | v7.5 | 2026-10-23 | Replaced "How it works" with an About section (portrait card + real bio, socials, Get In Touch, creators strip, 4 count-up stats from real data). Portrait placeholder moved to the shared `Portrait` component. |

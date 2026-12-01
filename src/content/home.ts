@@ -27,6 +27,7 @@ export const nav = {
     { label: "Pricing", href: "/#pricing" },
     { label: "Podcast", href: "/#community" },
     { label: "Blog", href: "/#insights" },
+    { label: "Masterclass", href: "/masterclass" },
     { label: "Contact", href: "/contact" },
   ],
 };
@@ -265,6 +266,7 @@ export const footer = {
     { label: "Work", href: "/#work" },
     { label: "Pricing", href: "/#pricing" },
     { label: "Podcast", href: "/#community" },
+    { label: "Masterclass", href: "/masterclass" },
   ],
   contactTitle: "Contact",
   contact: [
